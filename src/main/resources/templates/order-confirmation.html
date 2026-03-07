@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+    <h1 style="color: #333;">Order Confirmed!</h1>
+    <p>Your order <strong th:text="${orderNumber}"></strong> has been placed successfully.</p>
+    <p>Items: <span th:text="${itemCount}"></span></p>
+    <p>Total: <strong>$<span th:text="${totalAmount}"></span></strong></p>
+    <p>We'll notify you when your order ships.</p>
+    <hr/>
+    <p style="color: #999; font-size: 12px;">MyStore — Your favorite e-commerce platform</p>
+</body>
+</html>

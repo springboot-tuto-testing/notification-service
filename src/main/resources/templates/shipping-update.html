@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+    <h1 style="color: #333;">Your Order Has Shipped! 📦</h1>
+    <p>Order <strong th:text="${orderNumber}"></strong> is on its way.</p>
+    <p th:if="${trackingNumber != ''}">Tracking Number: <strong th:text="${trackingNumber}"></strong></p>
+    <p th:if="${carrier != ''}">Carrier: <span th:text="${carrier}"></span></p>
+    <hr/>
+    <p style="color: #999; font-size: 12px;">MyStore — Your favorite e-commerce platform</p>
+</body>
+</html>

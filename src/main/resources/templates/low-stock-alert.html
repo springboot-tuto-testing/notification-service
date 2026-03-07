@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+    <h1 style="color: #cc0000;">⚠️ Low Stock Alert</h1>
+    <p>Product <strong th:text="${productName}"></strong> is running low on stock.</p>
+    <p>Current stock: <strong th:text="${currentStock}"></strong></p>
+    <p>Threshold: <span th:text="${threshold}"></span></p>
+    <p>Please restock soon.</p>
+    <hr/>
+    <p style="color: #999; font-size: 12px;">MyStore Admin — Inventory Management</p>
+</body>
+</html>
