@@ -1,0 +1,11 @@
+# Liquibase DOCKER properties — runs from inside Docker network (e.g. CI pipeline container)
+# Usage: cd notification-service && ../mvnw liquibase:update -Dliquibase.propertyFile=src/main/resources/liquibase-docker.properties
+# Copy this file to liquibase-docker.properties and adjust credentials.
+
+changeLogFile=src/main/resources/db/changelog/db.changelog-master.yaml
+# Postgres service name resolves inside Docker network on the default port 5432
+url=jdbc:postgresql://postgres:5432/notification_db
+username=postgres
+password=postgres
+driver=org.postgresql.Driver
+

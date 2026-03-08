@@ -1,0 +1,30 @@
+# -- Docker profile: service runs inside Docker network ----------------------
+# Overrides base application.yml -- uses Docker-internal hostnames.
+# MailHog is used for email testing (no real emails sent).
+# Secrets are loaded from application-secret-docker.properties (gitignored).
+spring:
+  config:
+    import: optional:classpath:application-secret-docker.properties
+  datasource:
+    url: jdbc:postgresql://${DATABASE_HOST:postgres}:${DATABASE_PORT:5432}/${DATABASE_NAME:notification_db}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:rabbitmq}
+    port: ${RABBITMQ_PORT:5672}
+  mail:
+    # MailHog container handles all outbound email inside Docker network
+    host: ${SMTP_HOST:mailhog}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+  liquibase:
+    # Run migrations manually before starting
+    enabled: false
+
+
+

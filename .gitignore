@@ -1,10 +1,17 @@
 ### Secrets & Environment Variables ###
-application-local.yaml
-application-local.properties
-application-secret.yaml
-application-secret.properties
-*-secret.properties
-*-secret.yaml
+# Per-environment YML overrides (local machine settings — never commit)
+**/application-local.yml
+**/application-local.yaml
+**/application-local.properties
+# Secret properties files for every profile (never commit)
+**/application-secret*.properties
+**/application-secret*.yaml
+**/*-secret.properties
+**/*-secret-*.properties
+**/*-secret.yaml
+**/*-secret-*.yaml
+# Keep .example files — they serve as templates for new developers
+!**/*.example
 .env
 .env.*
 !.env.example
@@ -47,3 +54,14 @@ build/
 ### OS ###
 .DS_Store
 Thumbs.db
+
+### Liquibase (environment-specific credentials — never commit) ###
+# Actual secret files (gitignored); commit only the *.example templates
+liquibase-local.properties
+liquibase-docker.properties
+liquibase-production.properties
+src/main/resources/liquibase-local.properties
+src/main/resources/liquibase-docker.properties
+src/main/resources/liquibase-production.properties
+# Legacy single-file (kept for backward compatibility)
+**/liquibase.properties

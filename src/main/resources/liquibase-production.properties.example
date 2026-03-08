@@ -1,0 +1,10 @@
+# Liquibase PRODUCTION properties — runs against the production database
+# Usage: cd notification-service && ../mvnw liquibase:update -Dliquibase.propertyFile=src/main/resources/liquibase-production.properties
+# Copy this file to liquibase-production.properties and fill in real values before deploying.
+
+changeLogFile=src/main/resources/db/changelog/db.changelog-master.yaml
+url=jdbc:postgresql://your-db-host:5432/notification_db
+username=your-db-user
+password=your-strong-db-password
+driver=org.postgresql.Driver
+

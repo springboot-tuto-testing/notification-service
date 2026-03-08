@@ -1,0 +1,27 @@
+# -- Local profile: connects to local machine Postgres on port 5432 ----------
+# Copy application-secret-local.properties.example -> application-secret-local.properties and fill in values.
+spring:
+  config:
+    import: optional:classpath:application-secret-local.properties
+  datasource:
+    # Postgres running on local machine (port 5432)
+    url: jdbc:postgresql://localhost:5432/notification_db
+  rabbitmq:
+    # RabbitMQ is exposed on host port 15672 (docker-compose: "15672:5672")
+    port: ${RABBITMQ_PORT:15672}
+  mail:
+    # MailHog SMTP is exposed on host port 11025 (docker-compose: "11025:1025")
+    # Web UI available at http://localhost:18025
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:11025}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+  liquibase:
+    # Run migrations manually: cd notification-service && ../infra/mvnw liquibase:update
+    enabled: false

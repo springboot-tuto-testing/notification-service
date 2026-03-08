@@ -21,17 +21,25 @@ spring:
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USER:guest}
     password: ${RABBITMQ_PASSWORD:guest}
+  liquibase:
+    # Auto-migration is disabled. Run migrations manually via Maven:
+    #   cd notification-service && ../mvnw liquibase:update
+    enabled: false
+    change-log: classpath:db/changelog/db.changelog-master.yaml
   mail:
-    host: ${SMTP_HOST:smtp.mailtrap.io}
-    port: ${SMTP_PORT:587}
+    # Default SMTP points to MailHog (local dev mail catcher).
+    # MailHog is started via docker-compose (port 11025 on host → 1025 inside container).
+    # Web UI: http://localhost:18025  |  To use a real SMTP, activate the 'production' profile.
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:11025}
     username: ${SMTP_USER:}
     password: ${SMTP_PASSWORD:}
     properties:
       mail:
         smtp:
-          auth: true
+          auth: false
           starttls:
-            enable: true
+            enable: false
   thymeleaf:
     prefix: classpath:/templates/
     suffix: .html

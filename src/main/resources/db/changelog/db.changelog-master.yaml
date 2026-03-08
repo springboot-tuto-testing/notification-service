@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: changes/v1-init-notification-schema.yaml
+      relativeToChangelogFile: true
+

@@ -23,6 +23,8 @@
         <maven.compiler.target>21</maven.compiler.target>
         <maven.compiler.release>21</maven.compiler.release>
         <hypersistence-utils.version>3.9.0</hypersistence-utils.version>
+        <!-- Default to local env; override with -Dliquibase.propertyFile=src/main/resources/liquibase-<env>.properties -->
+        <liquibase.propertyFile>src/main/resources/liquibase-local.properties</liquibase.propertyFile>
     </properties>
 
     <dependencyManagement>
@@ -77,6 +79,10 @@
             <scope>runtime</scope>
         </dependency>
         <dependency>
+            <groupId>org.liquibase</groupId>
+            <artifactId>liquibase-core</artifactId>
+        </dependency>
+        <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-registry-prometheus</artifactId>
         </dependency>
@@ -109,6 +115,20 @@
                             <artifactId>lombok</artifactId>
                         </exclude>
                     </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.liquibase</groupId>
+                <artifactId>liquibase-maven-plugin</artifactId>
+                <configuration>
+                    <!--
+                      Use environment-specific property files (never commit the actual files, only .example templates).
+                      Override via: -Dliquibase.propertyFile=src/main/resources/liquibase-<env>.properties
+                        local      (default): host machine → Docker-mapped port 15432
+                        docker              : inside Docker network → postgres:5432
+                        production          : real production database
+                    -->
+                    <propertyFile>${liquibase.propertyFile}</propertyFile>
                 </configuration>
             </plugin>
         </plugins>

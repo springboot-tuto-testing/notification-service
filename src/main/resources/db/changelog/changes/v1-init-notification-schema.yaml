@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: v1-init-notification-schema
+      author: ecommerce
+      changes:
+        - sqlFile:
+            path: ../../V1__init_notification_schema.sql
+            relativeToChangelogFile: true
+            splitStatements: true
+            stripComments: true
+

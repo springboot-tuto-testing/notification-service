@@ -1,0 +1,19 @@
+# DEPRECATED — use the per-environment files below instead.
+# This file is kept for reference only and will be removed in a future update.
+#
+# Per-environment Liquibase property files (copy the .example, remove the suffix, fill in credentials):
+#
+#   liquibase-local.properties.example      → liquibase-local.properties
+#     Host machine running migrations against local Postgres:
+url=jdbc:postgresql://localhost:5432/notification_db
+#     Usage: cd notification-service && ../mvnw liquibase:update
+#            (default; same as -Dliquibase.propertyFile=src/main/resources/liquibase-local.properties)
+#
+#   liquibase-docker.properties.example     → liquibase-docker.properties
+#     Inside a Docker/CI container, using the internal Docker network:
+#     url=jdbc:postgresql://postgres:5432/notification_db
+#     Usage: ../mvnw liquibase:update -Dliquibase.propertyFile=src/main/resources/liquibase-docker.properties
+#
+#   liquibase-production.properties.example → liquibase-production.properties
+#     Against the real production database — fill in real credentials before use.
+#     Usage: ../mvnw liquibase:update -Dliquibase.propertyFile=src/main/resources/liquibase-production.properties

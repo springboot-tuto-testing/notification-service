@@ -1,0 +1,11 @@
+# Liquibase LOCAL properties — runs from host machine against local Postgres
+# Usage: cd notification-service && ../mvnw liquibase:update -Dliquibase.propertyFile=src/main/resources/liquibase-local.properties
+# Copy this file to liquibase-local.properties and adjust credentials.
+
+changeLogFile=src/main/resources/db/changelog/db.changelog-master.yaml
+# Postgres running on local machine (port 5432)
+url=jdbc:postgresql://localhost:5432/notification_db
+username=postgres
+password=postgres
+driver=org.postgresql.Driver
+
